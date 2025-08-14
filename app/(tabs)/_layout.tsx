@@ -15,29 +15,35 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
+        headerShown: true,
         tabBarButton: HapticTab,
         tabBarBackground: TabBarBackground,
-        tabBarStyle: Platform.select({
-          ios: {
-            // Use a transparent background on iOS to show the blur effect
-            position: 'absolute',
-          },
-          default: {},
-        }),
+        // Hide the tab bar completely
+        tabBarStyle: {
+          display: 'none',
+        },
+        // Red header styling
+        headerStyle: {
+          backgroundColor: '#dc3545', // Red color
+          height: 90, // Minimal height
+        },
+        headerTitleStyle: {
+          color: 'white',
+          fontSize: 18,
+          fontWeight: '600',
+        },
+        headerTintColor: 'white', // For back button and other header elements
       }}>
       <Tabs.Screen
-        name="index"
+        name="landing"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'DrepaData',
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="ConsultationForm"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Consultation Médicale',
         }}
       />
     </Tabs>
